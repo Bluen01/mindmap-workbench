@@ -1,0 +1,62 @@
+name: Build and Release Windows EXE
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller
+
+      - name: Build MindMapWorkbench.exe
+        shell: pwsh
+        run: |
+          pyinstaller --clean --noconfirm --onefile --windowed `
+            --icon="app.ico" `
+            --name "MindMapWorkbench" `
+            --add-data "index.html;." `
+            --add-data "assets;assets" `
+            main.py
+
+      - name: Verify build output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "dist/MindMapWorkbench.exe")) {
+            Write-Error "dist/MindMapWorkbench.exe not found!"
+            exit 1
+          }
+          Get-Item "dist/MindMapWorkbench.exe" | Select-Object Name, Length, LastWriteTime
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MindMapWorkbench-windows
+          path: dist/MindMapWorkbench.exe
+          if-no-files-found: error
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: MindMap Workbench ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/MindMapWorkbench.exe

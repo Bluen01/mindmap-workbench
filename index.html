@@ -4718,7 +4718,7 @@
 
   async function openAboutFeedbackModal() {
     const meta = await fetchAppMeta();
-    const verText = 'v' + String(meta.version || '1.0.0').replace(/^v/i, '');
+    const verText = 'v' + String(meta.version || '1.0.4').replace(/^v/i, '');
     const repoUrl = meta.githubUrl || 'https://github.com/Bluen01/mindmap-workbench';
 
     const wrap = document.createElement('div');
