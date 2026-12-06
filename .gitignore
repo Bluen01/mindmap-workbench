@@ -1,0 +1,22 @@
+# PyInstaller & Python build artifacts
+build/
+dist/
+__pycache__/
+*.py[cod]
+*.pyo
+*.spec
+
+# Large compiled binaries (distributed via GitHub Releases)
+*.exe
+
+# Local user mindmap data & legacy saves (privacy protection)
+MindMapData/
+saves/
+*.tmp
+*.migrating
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
