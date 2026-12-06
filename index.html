@@ -4643,7 +4643,7 @@
 
   // ==================== 16. 双栏打赏弹窗、关于与反馈、手动检查更新 ====================
   let appMetaCache = {
-    version: '1.0.3',
+    version: '1.0.4',
     githubUrl: 'https://github.com/Bluen01/mindmap-workbench',
     donateAssets: { wechat: '/assets/wechat_pay.jpg', alipay: '/assets/alipay.jpg' }
   };
@@ -4656,7 +4656,7 @@
         const d = await res.json();
         if (d && d.ok) {
           appMetaCache = {
-            version: d.version || '1.0.0',
+            version: d.version || '1.0.4',
             githubUrl: d.githubUrl || appMetaCache.githubUrl,
             donateAssets: d.donateAssets || appMetaCache.donateAssets
           };

@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "思维导图工作台"
-APP_VERSION = "1.0.3"
+APP_VERSION = "1.0.4"
 GITHUB_REPO = "Bluen01/mindmap-workbench"
 FEEDBACK_API_URL = "https://api.bluen01.ccwu.cc/api/feedback"
 BUILTIN_MANUAL_ID = "builtin_manual_guide"
