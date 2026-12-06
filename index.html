@@ -4643,8 +4643,9 @@
 
   // ==================== 16. 双栏打赏弹窗、关于与反馈、手动检查更新 ====================
   let appMetaCache = {
-    version: '1.0.4',
+    version: '1.0.5',
     githubUrl: 'https://github.com/Bluen01/mindmap-workbench',
+    downloadUrl: 'https://github.com/Bluen01/mindmap-workbench/releases/latest/download/MindMapWorkbench.exe',
     donateAssets: { wechat: '/assets/wechat_pay.jpg', alipay: '/assets/alipay.jpg' }
   };
 
@@ -4656,8 +4657,9 @@
         const d = await res.json();
         if (d && d.ok) {
           appMetaCache = {
-            version: d.version || '1.0.4',
+            version: d.version || '1.0.5',
             githubUrl: d.githubUrl || appMetaCache.githubUrl,
+            downloadUrl: d.downloadUrl || appMetaCache.downloadUrl,
             donateAssets: d.donateAssets || appMetaCache.donateAssets
           };
         }
@@ -4718,8 +4720,9 @@
 
   async function openAboutFeedbackModal() {
     const meta = await fetchAppMeta();
-    const verText = 'v' + String(meta.version || '1.0.4').replace(/^v/i, '');
+    const verText = 'v' + String(meta.version || '1.0.5').replace(/^v/i, '');
     const repoUrl = meta.githubUrl || 'https://github.com/Bluen01/mindmap-workbench';
+    const downloadUrl = meta.downloadUrl || 'https://github.com/Bluen01/mindmap-workbench/releases/latest/download/MindMapWorkbench.exe';
 
     const wrap = document.createElement('div');
     wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;';
@@ -4732,7 +4735,7 @@
         <span>🧠 思维导图工作台 <span class="pill pill-primary" style="margin-left:4px;">${escapeHtml(verText)}</span></span>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
           <button type="button" class="btn btn-xs" id="btnCheckUpdate">🔄 检查更新</button>
-          <button type="button" class="btn btn-xs" id="btnCopyRepoUrl">📋 复制仓库</button>
+          <button type="button" class="btn btn-xs" id="btnCopyDownloadUrl">📥 复制下载链接</button>
           <button type="button" class="btn btn-xs" id="btnOpenRepoUrl">🔗 GitHub</button>
         </div>
       </div>
@@ -4759,23 +4762,50 @@
 
     wrap.append(secAbout, secFb);
 
-    // GitHub 仓库复制与跳转
-    wrap.querySelector('#btnCopyRepoUrl').addEventListener('click', async () => {
+    // 最新安装包永久直链复制与 GitHub 仓库跳转
+    const btnCopyDl = wrap.querySelector('#btnCopyDownloadUrl');
+    btnCopyDl.addEventListener('click', async () => {
+      let copied = false;
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(repoUrl);
-        } else {
-          const t = document.createElement('textarea');
-          t.value = repoUrl;
-          t.style.cssText = 'position:fixed;top:-9999px;';
-          document.body.appendChild(t);
-          t.select();
-          document.execCommand('copy');
-          t.remove();
+        if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.copy_to_clipboard === 'function') {
+          await window.pywebview.api.copy_to_clipboard(downloadUrl);
+          copied = true;
         }
-        showToast('已复制 GitHub 仓库地址');
-      } catch (_) {
-        showToast('复制失败，请手动访问：' + repoUrl);
+      } catch (_) {}
+      if (!copied && IS_HTTP) {
+        try {
+          const r = await fetch('/api/clipboard/copy', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: downloadUrl })
+          });
+          const d = await r.json();
+          if (d && d.ok) copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(downloadUrl);
+            copied = true;
+          } else {
+            const t = document.createElement('textarea');
+            t.value = downloadUrl;
+            t.style.cssText = 'position:fixed;top:-9999px;';
+            document.body.appendChild(t);
+            t.select();
+            copied = document.execCommand('copy');
+            t.remove();
+          }
+        } catch (_) {}
+      }
+      if (copied) {
+        showToast('✅ 已复制下载链接，粘贴到任意浏览器即可直接下载');
+        const origText = btnCopyDl.textContent;
+        btnCopyDl.textContent = '✅ 已复制';
+        setTimeout(() => { btnCopyDl.textContent = origText; }, 1800);
+      } else {
+        showToast('复制失败，请手动访问：' + downloadUrl);
       }
     });
     wrap.querySelector('#btnOpenRepoUrl').addEventListener('click', () => {

@@ -23,8 +23,10 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "思维导图工作台"
-APP_VERSION = "1.0.4"
+APP_VERSION = "1.0.5"
 GITHUB_REPO = "Bluen01/mindmap-workbench"
+RELEASE_EXE_NAME = "MindMapWorkbench.exe"
+LATEST_DOWNLOAD_URL = f"https://github.com/{GITHUB_REPO}/releases/latest/download/{RELEASE_EXE_NAME}"
 FEEDBACK_API_URL = "https://api.bluen01.ccwu.cc/api/feedback"
 BUILTIN_MANUAL_ID = "builtin_manual_guide"
 BUILTIN_MANUAL_TITLE = "📖 快速上手与操作手册（示意模板）"
@@ -1511,6 +1513,7 @@ class MindmapRequestHandler(BaseHTTPRequestHandler):
                 "version": APP_VERSION,
                 "githubRepo": GITHUB_REPO,
                 "githubUrl": f"https://github.com/{GITHUB_REPO}",
+                "downloadUrl": LATEST_DOWNLOAD_URL,
                 "donateAssets": find_donate_assets(),
             })
             return
@@ -1621,6 +1624,21 @@ class MindmapRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(res, 200)
             except Exception as e:
                 self._send_json({"ok": False, "error": f"启动安装脚本失败：{e}"}, 500)
+            return
+
+        if path == "/api/clipboard/copy":
+            LAST_HEARTBEAT = time.time()
+            HAS_CLIENT_CONNECTED = True
+            try:
+                body = self._read_json_body()
+                text = str(body.get("text") or "")
+                if not text:
+                    self._send_json({"ok": False, "error": "剪贴板内容为空"}, 400)
+                    return
+                ok = copy_text_to_clipboard(text)
+                self._send_json({"ok": ok}, 200)
+            except Exception as e:
+                self._send_json({"ok": False, "error": str(e)}, 500)
             return
 
         if path == "/api/storage/open-folder":
@@ -1850,6 +1868,63 @@ class MindmapRequestHandler(BaseHTTPRequestHandler):
             return
 
         self.send_error(404, "Not Found")
+
+
+def copy_text_to_clipboard(text: str) -> bool:
+    """将文本写入系统剪贴板（Windows 优先使用 Win32 CF_UNICODETEXT，兜底使用 clip.exe）。"""
+    if platform.system() == "Windows":
+        try:
+            import ctypes
+            CF_UNICODETEXT = 13
+            GMEM_MOVEABLE = 0x0002
+            user32 = ctypes.windll.user32
+            kernel32 = ctypes.windll.kernel32
+            user32.OpenClipboard.argtypes = [ctypes.c_void_p]
+            user32.OpenClipboard.restype = ctypes.c_int
+            user32.EmptyClipboard.restype = ctypes.c_int
+            user32.SetClipboardData.argtypes = [ctypes.c_uint, ctypes.c_void_p]
+            user32.SetClipboardData.restype = ctypes.c_void_p
+            user32.CloseClipboard.restype = ctypes.c_int
+            kernel32.GlobalAlloc.argtypes = [ctypes.c_uint, ctypes.c_size_t]
+            kernel32.GlobalAlloc.restype = ctypes.c_void_p
+            kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
+            kernel32.GlobalLock.restype = ctypes.c_void_p
+            kernel32.GlobalUnlock.argtypes = [ctypes.c_void_p]
+            kernel32.GlobalUnlock.restype = ctypes.c_int
+            kernel32.GlobalFree.argtypes = [ctypes.c_void_p]
+            kernel32.GlobalFree.restype = ctypes.c_void_p
+
+            raw = (text + "\0").encode("utf-16-le")
+            h_mem = kernel32.GlobalAlloc(GMEM_MOVEABLE, len(raw))
+            if h_mem:
+                p_mem = kernel32.GlobalLock(h_mem)
+                if p_mem:
+                    ctypes.memmove(p_mem, raw, len(raw))
+                    kernel32.GlobalUnlock(h_mem)
+                    if user32.OpenClipboard(None):
+                        try:
+                            user32.EmptyClipboard()
+                            if user32.SetClipboardData(CF_UNICODETEXT, h_mem):
+                                return True
+                        finally:
+                            user32.CloseClipboard()
+                kernel32.GlobalFree(h_mem)
+        except Exception:
+            pass
+        try:
+            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            subprocess.run(
+                ["clip"],
+                input=text.encode("utf-8"),
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=creationflags,
+            )
+            return True
+        except Exception:
+            return False
+    return False
 
 
 def find_free_port() -> int:
