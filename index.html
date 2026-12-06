@@ -3503,31 +3503,207 @@
   }
 
   function autoLayoutMindmap() {
-    if (!currentMap) return;
+    if (!currentMap || !currentMap.nodes.length) return;
     const root = currentMap.nodes.find(n => n.isRoot) || currentMap.nodes[0];
     if (!root) return;
+
     pushUndoSnapshot();
+
+    const allNodes = currentMap.nodes;
+    const allFrames = ensureMindmapFrames();
     const gapX = 80, gapY = 24;
-    function layoutSub(node, x, startY) {
-      const chs = getChildren(node.id);
-      const nr = getNodeRectInCanvas(node);
-      if (!chs.length) { node.x = Math.round(x); node.y = Math.round(startY); return nr.h; }
+    const innerGapX = 64, innerGapY = 20;
+    const padSide = 24, padTop = 48, padBottom = 24;
+
+    // 第一阶段：先排布每个非空画框内部节点，重算画框紧贴宽高并记录局部偏移 (relX, relY)
+    const macroFrames = new Map(); // frameId -> { frame, boundNodes, relOffsets }
+    const nodeToMacroFrameId = new Map();
+
+    allFrames.forEach(frame => {
+      const boundNodes = allNodes.filter(n => n.frameId === frame.id);
+      if (!boundNodes.length) return;
+
+      const boundSet = new Set(boundNodes.map(n => n.id));
+      const localPos = new Map();
+      const visitedInner = new Set();
+
+      function layoutInner(nd, x, startY) {
+        if (visitedInner.has(nd.id)) return 0;
+        visitedInner.add(nd.id);
+        const nr = getNodeRectInCanvas(nd);
+        const chs = boundNodes.filter(c => c.parentId === nd.id && !visitedInner.has(c.id));
+        if (!chs.length) {
+          localPos.set(nd.id, { x, y: startY });
+          return nr.h;
+        }
+        let curY = startY;
+        chs.forEach((ch, idx) => {
+          const subH = layoutInner(ch, x + nr.w + innerGapX, curY);
+          curY += subH + (idx < chs.length - 1 ? innerGapY : 0);
+        });
+        const totalH = Math.max(nr.h, curY - startY);
+        localPos.set(nd.id, { x, y: startY + (totalH - nr.h) / 2 });
+        return totalH;
+      }
+
+      const innerRoots = boundNodes.filter(n => !n.parentId || !boundSet.has(n.parentId));
+      let stackY = 0;
+      innerRoots.forEach((ir, idx) => {
+        const h = layoutInner(ir, 0, stackY);
+        stackY += h + (idx < innerRoots.length - 1 ? innerGapY : 0);
+      });
+      // 兜底处理框内可能存在的环或未访问节点
+      boundNodes.forEach(n => {
+        if (!visitedInner.has(n.id)) {
+          const h = layoutInner(n, 0, stackY);
+          stackY += h + innerGapY;
+        }
+      });
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      boundNodes.forEach(n => {
+        const lp = localPos.get(n.id) || { x: 0, y: 0 };
+        const nr = getNodeRectInCanvas(n);
+        if (lp.x < minX) minX = lp.x;
+        if (lp.y < minY) minY = lp.y;
+        if (lp.x + nr.w > maxX) maxX = lp.x + nr.w;
+        if (lp.y + nr.h > maxY) maxY = lp.y + nr.h;
+      });
+
+      frame.w = Math.max(200, Math.round((maxX - minX) + padSide * 2));
+      frame.h = Math.max(140, Math.round((maxY - minY) + padTop + padBottom));
+
+      const relOffsets = new Map();
+      boundNodes.forEach(n => {
+        const lp = localPos.get(n.id) || { x: minX, y: minY };
+        relOffsets.set(n.id, {
+          relX: Math.round(lp.x - minX + padSide),
+          relY: Math.round(lp.y - minY + padTop)
+        });
+        nodeToMacroFrameId.set(n.id, frame.id);
+      });
+
+      macroFrames.set(frame.id, { frame, boundNodes, relOffsets });
+    });
+
+    // 第二阶段：构建全局超级节点（Macro Node）树并执行全局树形排布
+    const unitOfNode = (nid) => nodeToMacroFrameId.has(nid) ? ('frame:' + nodeToMacroFrameId.get(nid)) : ('node:' + nid);
+    const units = new Map();
+
+    allNodes.forEach(n => {
+      if (nodeToMacroFrameId.has(n.id)) return;
+      const nr = getNodeRectInCanvas(n);
+      units.set('node:' + n.id, { id: 'node:' + n.id, type: 'node', node: n, w: nr.w, h: nr.h, parentUnitId: null, children: [] });
+    });
+    macroFrames.forEach((mf, fid) => {
+      units.set('frame:' + fid, { id: 'frame:' + fid, type: 'frame', frame: mf.frame, mf, w: mf.frame.w, h: mf.frame.h, parentUnitId: null, children: [] });
+    });
+
+    const rootUnitId = unitOfNode(root.id);
+
+    // 映射外部父子拓扑（防环保护）
+    function wouldCreateMacroCycle(childUid, parentUid) {
+      let cur = parentUid;
+      const seen = new Set();
+      while (cur && !seen.has(cur)) {
+        if (cur === childUid) return true;
+        seen.add(cur);
+        const u = units.get(cur);
+        cur = u ? u.parentUnitId : null;
+      }
+      return false;
+    }
+
+    units.forEach(u => {
+      if (u.id === rootUnitId) return;
+      let pUid = null;
+      if (u.type === 'node') {
+        if (u.node.parentId && getNodeById(u.node.parentId)) {
+          pUid = unitOfNode(u.node.parentId);
+        }
+      } else {
+        const boundSet = new Set(u.mf.boundNodes.map(n => n.id));
+        for (let i = 0; i < u.mf.boundNodes.length; i++) {
+          const bn = u.mf.boundNodes[i];
+          if (bn.parentId && !boundSet.has(bn.parentId) && getNodeById(bn.parentId)) {
+            pUid = unitOfNode(bn.parentId);
+            break;
+          }
+        }
+      }
+      if (pUid && pUid !== u.id && units.has(pUid) && !wouldCreateMacroCycle(u.id, pUid)) {
+        u.parentUnitId = pUid;
+        units.get(pUid).children.push(u.id);
+      }
+    });
+
+    const placedMacro = new Set();
+    const macroPos = new Map();
+
+    function layoutMacro(uid, x, startY) {
+      if (placedMacro.has(uid)) return 0;
+      placedMacro.add(uid);
+      const u = units.get(uid);
+      if (!u) return 0;
+      const chs = u.children.filter(cid => !placedMacro.has(cid));
+      if (!chs.length) {
+        macroPos.set(uid, { x, y: startY });
+        return u.h;
+      }
       let curY = startY;
-      chs.forEach((ch, idx) => { curY += layoutSub(ch, x + nr.w + gapX, curY) + (idx < chs.length - 1 ? gapY : 0); });
-      const totalH = Math.max(nr.h, curY - startY);
-      node.x = Math.round(x);
-      node.y = Math.round(startY + (totalH - nr.h) / 2);
+      chs.forEach((cid, idx) => {
+        const subH = layoutMacro(cid, x + u.w + gapX, curY);
+        curY += subH + (idx < chs.length - 1 ? gapY : 0);
+      });
+      const totalH = Math.max(u.h, curY - startY);
+      macroPos.set(uid, { x, y: startY + (totalH - u.h) / 2 });
       return totalH;
     }
-    const treeH = layoutSub(root, 80, 80);
+
+    const treeH = layoutMacro(rootUnitId, 80, 80);
+
+    // 独立未连接节点/画框整齐排在主树下方，避免与主树重叠
     let freeY = Math.round(80 + treeH + 40);
-    currentMap.nodes.filter(n => n.id !== root.id && !n.parentId).forEach(n => {
-      n.x = 80; n.y = freeY; freeY += getNodeRectInCanvas(n).h + 24;
+    units.forEach(u => {
+      if (!placedMacro.has(u.id)) {
+        const h = layoutMacro(u.id, 80, freeY);
+        freeY += h + gapY;
+      }
     });
+    // 空画框排在最下方
+    allFrames.forEach(f => {
+      if (!macroFrames.has(f.id)) {
+        f.x = 80;
+        f.y = Math.round(freeY);
+        freeY += Math.max(140, f.h) + gapY;
+      }
+    });
+
+    // 第三阶段：同步落位所有画框及框内绑定节点的绝对坐标
+    units.forEach(u => {
+      const pos = macroPos.get(u.id);
+      if (!pos) return;
+      if (u.type === 'node') {
+        u.node.x = Math.round(pos.x);
+        u.node.y = Math.round(pos.y);
+      } else {
+        u.frame.x = Math.round(pos.x);
+        u.frame.y = Math.round(pos.y);
+        u.mf.boundNodes.forEach(bn => {
+          const rel = u.mf.relOffsets.get(bn.id);
+          if (rel) {
+            bn.x = Math.round(u.frame.x + rel.relX);
+            bn.y = Math.round(u.frame.y + rel.relY);
+          }
+        });
+      }
+    });
+
     renderMindmap();
+    scheduleEdgeSync();
     fitAllNodesToView();
     scheduleAutoSave();
-    showToast('已自动排布并居中显示');
+    showToast('已自动排布并贴合画框居中显示');
   }
 
   // PS 渐变条编辑器
@@ -4467,7 +4643,7 @@
 
   // ==================== 16. 双栏打赏弹窗、关于与反馈、手动检查更新 ====================
   let appMetaCache = {
-    version: '1.0.0',
+    version: '1.0.2',
     githubUrl: 'https://github.com/Bluen01/mindmap-workbench',
     donateAssets: { wechat: '/assets/wechat_pay.jpg', alipay: '/assets/alipay.jpg' }
   };
