@@ -10,6 +10,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -22,7 +23,7 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "思维导图工作台"
-APP_VERSION = "1.0.2"
+APP_VERSION = "1.0.3"
 GITHUB_REPO = "Bluen01/mindmap-workbench"
 FEEDBACK_API_URL = "https://api.bluen01.ccwu.cc/api/feedback"
 BUILTIN_MANUAL_ID = "builtin_manual_guide"
@@ -262,6 +263,27 @@ def check_github_release_update() -> dict:
         return {"ok": False, "error": f"检查更新失败：{e}"}
 
 
+def _get_update_temp_exe_path() -> str:
+    return os.path.join(tempfile.gettempdir(), "mmw_update_new.exe")
+
+
+def _get_update_bat_path() -> str:
+    return os.path.join(tempfile.gettempdir(), "mmw_install_update.bat")
+
+
+def cleanup_temp_update_files():
+    """启动时自动清理系统临时目录残留的更新安装包与替换脚本。"""
+    for p in (_get_update_temp_exe_path(), _get_update_temp_exe_path() + ".downloading", _get_update_bat_path()):
+        try:
+            if os.path.isfile(p):
+                os.remove(p)
+        except Exception:
+            pass
+
+
+cleanup_temp_update_files()
+
+
 def start_update_download(download_url: str, asset_name: str = "") -> dict:
     if not download_url or not re.match(r"^https?://", download_url, re.I):
         return {"ok": False, "error": "无效的下载地址"}
@@ -270,13 +292,8 @@ def start_update_download(download_url: str, asset_name: str = "") -> dict:
             return {"ok": True, "alreadyRunning": True}
         UPDATE_DL_STATE.update({"status": "downloading", "downloaded": 0, "total": 0, "percent": 0, "savedPath": "", "error": ""})
 
-    safe_name = re.sub(r'[\\/:*?"<>|]+', "_", (asset_name or "思维导图工作台_新版.exe").strip()) or "思维导图工作台_新版.exe"
-    if not safe_name.lower().endswith(".exe"):
-        safe_name += ".exe"
-    dl_dir = os.path.join(os.path.expanduser("~"), "Downloads")
-    if not os.path.isdir(dl_dir):
-        dl_dir = DATA_DIR
-    target_path = os.path.join(dl_dir, safe_name)
+    # 流式下载至系统临时目录，严禁下载到桌面或程序同级目录造成残留
+    target_path = _get_update_temp_exe_path()
 
     def _worker():
         tmp_path = target_path + ".downloading"
@@ -308,6 +325,78 @@ def start_update_download(download_url: str, asset_name: str = "") -> dict:
                 UPDATE_DL_STATE.update({"status": "error", "error": f"下载失败：{e}"})
 
     threading.Thread(target=_worker, daemon=True).start()
+    return {"ok": True}
+
+
+def install_update_and_restart() -> dict:
+    """复用 E:\\摸鱼小工具 的后台批处理无感替换机制：等待旧进程退出 -> 覆盖当前 sys.executable -> 拉起新版 -> 清理临时文件。"""
+    if not getattr(sys, "frozen", False):
+        return {"ok": False, "error": "当前为源码运行模式，打包为 .exe 后支持一键覆盖替换并重启"}
+
+    temp_exe = _get_update_temp_exe_path()
+    if not os.path.isfile(temp_exe) or os.path.getsize(temp_exe) < 1024:
+        return {"ok": False, "error": "未找到已下载的新版安装包，请重新下载"}
+
+    exe_path = os.path.abspath(sys.executable)
+    bat_path = _get_update_bat_path()
+    cur_pid = os.getpid()
+
+    bat_content = (
+        "@echo off\r\n"
+        "chcp 65001 >nul\r\n"
+        "set /a tries=0\r\n"
+        ":wait_loop\r\n"
+        f'tasklist /FI "PID eq {cur_pid}" 2>nul | find "{cur_pid}" >nul\r\n'
+        "if not errorlevel 1 (\r\n"
+        "  set /a tries+=1\r\n"
+        "  if %tries% LSS 30 (\r\n"
+        "    timeout /t 1 /nobreak >nul\r\n"
+        "    goto wait_loop\r\n"
+        "  )\r\n"
+        ")\r\n"
+        "timeout /t 1 /nobreak >nul\r\n"
+        "set /a cpy=0\r\n"
+        ":copy_loop\r\n"
+        f'copy /y "{temp_exe}" "{exe_path}" >nul 2>&1\r\n'
+        "if errorlevel 1 (\r\n"
+        "  set /a cpy+=1\r\n"
+        "  if %cpy% LSS 10 (\r\n"
+        "    timeout /t 1 /nobreak >nul\r\n"
+        "    goto copy_loop\r\n"
+        "  )\r\n"
+        ")\r\n"
+        f'del /f /q "{temp_exe}" >nul 2>&1\r\n'
+        "ie4uinit.exe -show >nul 2>&1\r\n"
+        "set _MEIPASS=\r\n"
+        "set _MEIPASS2=\r\n"
+        "set TCL_LIBRARY=\r\n"
+        "set TK_LIBRARY=\r\n"
+        f'explorer.exe "{exe_path}"\r\n'
+        'del /f /q "%~f0"\r\n'
+    )
+    with open(bat_path, "w", encoding="utf-8") as f:
+        f.write(bat_content)
+
+    clean_env = {
+        k: v
+        for k, v in os.environ.items()
+        if not k.startswith("_MEI") and k not in ("TCL_LIBRARY", "TK_LIBRARY")
+    }
+    creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+    subprocess.Popen(
+        ["cmd.exe", "/c", bat_path],
+        env=clean_env,
+        creationflags=creationflags,
+        close_fds=True,
+    )
+
+    # 延迟 350ms 退出主进程，确保 HTTP 响应成功送达前端并触发窗口关闭
+    def _exit_soon():
+        SHUTDOWN_EVENT.set()
+        time.sleep(0.35)
+        os._exit(0)
+
+    threading.Thread(target=_exit_soon, daemon=True).start()
     return {"ok": True}
 
 
@@ -1524,17 +1613,14 @@ class MindmapRequestHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": False, "error": str(e)}, 400)
             return
 
-        if path == "/api/update/open-saved-folder":
+        if path == "/api/update/install":
             LAST_HEARTBEAT = time.time()
             HAS_CLIENT_CONNECTED = True
-            with UPDATE_DL_LOCK:
-                sp = UPDATE_DL_STATE.get("savedPath") or ""
-            folder = os.path.dirname(sp) if sp else os.path.join(os.path.expanduser("~"), "Downloads")
             try:
-                open_folder_in_explorer(folder)
-                self._send_json({"ok": True})
+                res = install_update_and_restart()
+                self._send_json(res, 200)
             except Exception as e:
-                self._send_json({"ok": False, "error": str(e)}, 500)
+                self._send_json({"ok": False, "error": f"启动安装脚本失败：{e}"}, 500)
             return
 
         if path == "/api/storage/open-folder":

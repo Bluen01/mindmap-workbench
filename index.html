@@ -4643,7 +4643,7 @@
 
   // ==================== 16. 双栏打赏弹窗、关于与反馈、手动检查更新 ====================
   let appMetaCache = {
-    version: '1.0.2',
+    version: '1.0.3',
     githubUrl: 'https://github.com/Bluen01/mindmap-workbench',
     donateAssets: { wechat: '/assets/wechat_pay.jpg', alipay: '/assets/alipay.jpg' }
   };
@@ -4802,7 +4802,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <strong style="color:var(--primary);">🎉 发现新版本 v${escapeHtml(data.latestVersion)}</strong>
               ${data.downloadUrl
-                ? '<button type="button" class="btn btn-xs btn-primary" id="btnStartUpdDl">⬇️ 下载新版 .exe</button>'
+                ? '<button type="button" class="btn btn-xs btn-primary" id="btnStartUpdDl">⬇️ 立即下载新版</button>'
                 : `<button type="button" class="btn btn-xs btn-primary" id="btnOpenReleasePage">前往 Release 页面</button>`}
             </div>
             ${data.releaseNotes ? `<div style="color:var(--text-secondary);white-space:pre-wrap;max-height:72px;overflow-y:auto;">${escapeHtml(data.releaseNotes)}</div>` : ''}
@@ -4816,13 +4816,40 @@
 
           const btnDl = updBox.querySelector('#btnStartUpdDl');
           if (btnDl) {
+            let readyToInstall = false;
             btnDl.addEventListener('click', async () => {
-              btnDl.disabled = true;
-              btnDl.textContent = '下载中...';
               const progArea = updBox.querySelector('#updProgArea');
               const progFill = updBox.querySelector('#updProgFill');
               const progText = updBox.querySelector('#updProgText');
+
+              if (readyToInstall) {
+                btnDl.disabled = true;
+                btnDl.textContent = '正在重启安装...';
+                progText.innerHTML = '<span style="color:var(--primary);">🚀 正在保存当前导图并替换新版程序，窗口即将自动重启...</span>';
+                try {
+                  if (currentMap) await saveMapNow(false);
+                  const instRes = await fetch('/api/update/install', { method: 'POST' });
+                  const instData = await instRes.json();
+                  if (instData && instData.ok) {
+                    showToast('正在安装新版并重启...');
+                    setTimeout(() => { try { window.close(); } catch (_) {} }, 250);
+                  } else {
+                    progText.innerHTML = `<span style="color:#b45309;">⚠️ ${escapeHtml((instData && instData.error) || '安装启动失败')}</span>`;
+                    btnDl.disabled = false;
+                    btnDl.textContent = '🚀 立即安装并重启';
+                  }
+                } catch (_) {
+                  progText.innerHTML = '<span style="color:var(--danger);">❌ 触发安装失败，请稍后重试</span>';
+                  btnDl.disabled = false;
+                  btnDl.textContent = '🚀 立即安装并重启';
+                }
+                return;
+              }
+
+              btnDl.disabled = true;
+              btnDl.textContent = '下载中...';
               progArea.style.display = 'flex';
+              progText.textContent = '正在下载至系统临时目录...';
               await fetch('/api/update/download', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -4838,10 +4865,10 @@
                   if (ps.status === 'done') {
                     clearInterval(poll);
                     progFill.style.width = '100%';
-                    progText.innerHTML = `<span style="color:#15803d;">✅ 下载完成：${escapeHtml(ps.savedPath)}</span><button type="button" class="btn btn-xs" id="btnOpenDlDir">📂 打开目录</button>`;
-                    const od = progText.querySelector('#btnOpenDlDir');
-                    if (od) od.addEventListener('click', () => fetch('/api/update/open-saved-folder', { method: 'POST' }));
-                    btnDl.textContent = '✅ 已下载';
+                    progText.innerHTML = '<span style="color:#15803d;">✅ 新版安装包已就绪，点击右侧按钮一键覆盖并重启</span>';
+                    readyToInstall = true;
+                    btnDl.disabled = false;
+                    btnDl.textContent = '🚀 立即安装并重启';
                   } else if (ps.status === 'error') {
                     clearInterval(poll);
                     progText.innerHTML = `<span style="color:var(--danger);">❌ ${escapeHtml(ps.error || '下载失败')}</span>`;
