@@ -7,27 +7,27 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23FFFFFF' stroke='%23CBD5E1' stroke-width='2.5'/%3E%3Ccircle cx='18' cy='32' r='6' fill='%231E293B'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%234F6BED'/%3E%3Ccircle cx='46' cy='32' r='5' fill='%232E8B75'/%3E%3Ccircle cx='46' cy='46' r='5' fill='%23C8822A'/%3E%3Cpath d='M24 32 C32 32 34 18 41 18 M24 32 L41 32 M24 32 C32 32 34 46 41 46' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #f4f6f9;
-    --surface: #ffffff;
-    --surface-subtle: #f8fafc;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --text: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #94a3b8;
-    --primary: #4F6BED;
-    --primary-hover: #3d58d8;
-    --primary-soft: #eef2ff;
-    --primary-border: #c7d2fe;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-subtle: #F7F8FA;
+    --border: #EAECEF;
+    --border-strong: #D1D5DB;
+    --text: #1F2937;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+    --primary: #10B981;
+    --primary-hover: #059669;
+    --primary-soft: #ECFDF5;
+    --primary-border: #A7F3D0;
     --danger: #dc2626;
     --danger-soft: #fef2f2;
-    --ok: #16a34a;
+    --ok: #10B981;
     --r-lg: 12px;
     --r-md: 8px;
     --r-sm: 6px;
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
-    --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.16);
+    --shadow-sm: 0 1px 2px rgba(31, 41, 55, 0.04);
+    --shadow-md: 0 6px 20px rgba(31, 41, 55, 0.07);
+    --shadow-lg: 0 18px 48px rgba(31, 41, 55, 0.12);
     --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
   }
 
@@ -98,28 +98,28 @@
     outline: none;
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
-  .input:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 107, 237, 0.14); }
+  .input:focus, .textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14); }
   .textarea { resize: vertical; line-height: 1.55; }
 
   /* 视图容器 */
   .app-view { display: none; height: 100vh; width: 100vw; }
   .app-view.active { display: flex; }
 
-  /* ==================== 视图一：PS 风格启动主页 ==================== */
+  /* ==================== 视图一：极简亮白风启动主页 ==================== */
   .home-view {
     flex-direction: row;
-    background: #eef1f6;
+    background: #FFFFFF;
   }
   .home-sidebar {
     width: 268px;
     flex-shrink: 0;
-    background: #161b26;
-    color: #e2e8f0;
+    background: #F7F8FA;
+    color: #1F2937;
     display: flex;
     flex-direction: column;
     padding: 20px 16px 16px;
     gap: 16px;
-    border-right: 1px solid #263042;
+    border-right: 1px solid #EAECEF;
   }
   .home-brand {
     display: flex;
@@ -131,11 +131,11 @@
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 0.3px;
-    color: #ffffff;
+    color: #1F2937;
   }
   .home-brand-sub {
     font-size: 11px;
-    color: #94a3b8;
+    color: #6B7280;
     margin-top: 1px;
   }
   .home-cta-group {
@@ -144,11 +144,11 @@
     gap: 8px;
   }
   .home-cta-primary {
-    height: 42px;
-    border-radius: 10px;
+    height: 40px;
+    border-radius: 8px;
     border: none;
-    background: linear-gradient(135deg, #4F6BED 0%, #3b55d9 100%);
-    color: #ffffff;
+    background: #10B981;
+    color: #FFFFFF;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -156,18 +156,18 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    box-shadow: 0 6px 18px rgba(79, 107, 237, 0.35);
-    transition: transform 0.12s ease, filter 0.15s ease;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.20);
+    transition: background-color 0.15s ease, transform 0.12s ease;
   }
-  .home-cta-primary:hover { filter: brightness(1.07); }
+  .home-cta-primary:hover { background: #059669; }
   .home-cta-primary:active { transform: scale(0.98); }
 
   .home-cta-secondary {
     height: 36px;
     border-radius: 8px;
-    border: 1px solid #2e3a50;
-    background: #1f2736;
-    color: #cbd5e1;
+    border: 1px solid #EAECEF;
+    background: #FFFFFF;
+    color: #1F2937;
     font-size: 12.5px;
     font-weight: 500;
     cursor: pointer;
@@ -177,7 +177,7 @@
     gap: 6px;
     transition: all 0.14s ease;
   }
-  .home-cta-secondary:hover { background: #293448; color: #ffffff; border-color: #475569; }
+  .home-cta-secondary:hover { background: #F3F4F6; color: #1F2937; border-color: #D1D5DB; }
 
   .home-nav {
     display: flex;
@@ -191,7 +191,7 @@
     border-radius: 8px;
     border: none;
     background: transparent;
-    color: #94a3b8;
+    color: #6B7280;
     font-size: 13px;
     font-weight: 500;
     display: flex;
@@ -201,23 +201,27 @@
     transition: all 0.14s ease;
   }
   .home-nav-item.active {
-    background: rgba(79, 107, 237, 0.18);
-    color: #ffffff;
+    background: #ECFDF5;
+    color: #059669;
     font-weight: 600;
   }
   .home-nav-count {
     font-size: 11px;
     padding: 1px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    color: #cbd5e1;
+    background: #EAECEF;
+    color: #6B7280;
+  }
+  .home-nav-item.active .home-nav-count {
+    background: #D1FAE5;
+    color: #059669;
   }
 
   /* 底部数据存储路径管理面板 */
   .storage-panel {
     margin-top: auto;
-    background: #1d2433;
-    border: 1px solid #2c374c;
+    background: #FFFFFF;
+    border: 1px solid #EAECEF;
     border-radius: 10px;
     padding: 12px;
     display: flex;
@@ -230,14 +234,14 @@
     justify-content: space-between;
     font-size: 11.5px;
     font-weight: 700;
-    color: #cbd5e1;
+    color: #1F2937;
   }
   .storage-path-box {
     font-size: 11px;
     line-height: 1.45;
-    color: #94a3b8;
-    background: #131823;
-    border: 1px solid #263042;
+    color: #6B7280;
+    background: #F7F8FA;
+    border: 1px solid #EAECEF;
     border-radius: 6px;
     padding: 6px 8px;
     word-break: break-all;
@@ -254,9 +258,9 @@
     height: 29px;
     padding: 0 9px;
     border-radius: 6px;
-    border: 1px solid #334155;
-    background: #242e42;
-    color: #e2e8f0;
+    border: 1px solid #EAECEF;
+    background: #FFFFFF;
+    color: #1F2937;
     font-size: 11.5px;
     font-weight: 500;
     cursor: pointer;
@@ -266,7 +270,7 @@
     gap: 6px;
     transition: all 0.14s ease;
   }
-  .storage-btn:hover { background: #2f3c55; border-color: #4F6BED; color: #ffffff; }
+  .storage-btn:hover { background: #ECFDF5; border-color: #10B981; color: #059669; }
   .home-about-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -276,9 +280,9 @@
     height: 32px;
     padding: 0 8px;
     border-radius: 8px;
-    border: 1px solid #2c374c;
-    background: #1a2130;
-    color: #cbd5e1;
+    border: 1px solid #EAECEF;
+    background: #FFFFFF;
+    color: #1F2937;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
@@ -288,7 +292,7 @@
     gap: 5px;
     transition: all 0.14s ease;
   }
-  .home-about-btn:hover { background: #263147; border-color: #4F6BED; color: #ffffff; }
+  .home-about-btn:hover { background: #ECFDF5; border-color: #10B981; color: #059669; }
 
   /* 双栏打赏卡片（微信支付 #07C160 + 支付宝 #1677FF） */
   .donate-grid {
@@ -378,14 +382,14 @@
   .update-progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #4F6BED, #3b82f6);
+    background: #10B981;
     transition: width 0.18s ease;
   }
 
   /* 关于与反馈模态框专属板块样式 */
   .about-sec {
-    background: var(--surface-subtle);
-    border: 1px solid var(--border);
+    background: #F7F8FA;
+    border: 1px solid #EAECEF;
     border-radius: 10px;
     padding: 12px 14px;
     display: flex;
@@ -404,11 +408,11 @@
   .about-privacy-box {
     font-size: 12px;
     line-height: 1.6;
-    color: #1e3a8a;
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 8px;
-    padding: 9px 11px;
+    color: #4B5563;
+    background: #F3F4F6;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 12px;
   }
   .about-fb-status {
     font-size: 12px;
@@ -469,8 +473,8 @@
     height: 34px;
     padding: 0 12px 0 32px;
     border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-subtle);
+    border: 1px solid #EAECEF;
+    background: #F7F8FA;
     font-size: 12.5px;
     color: var(--text);
     outline: none;
@@ -479,14 +483,16 @@
   .home-search-input:focus {
     background: #ffffff;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(79, 107, 237, 0.14);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
   }
   .home-search-icon {
     position: absolute;
     left: 11px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: var(--text-muted);
     pointer-events: none;
   }
@@ -518,8 +524,8 @@
     border-color: var(--primary-border);
   }
   .doc-card.is-builtin {
-    border-color: rgba(79, 107, 237, 0.45);
-    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border-color: #A7F3D0;
+    background: #FFFFFF;
   }
   .doc-builtin-badge {
     position: absolute;
@@ -531,14 +537,14 @@
     font-size: 11px;
     font-weight: 700;
     color: #ffffff;
-    background: linear-gradient(135deg, #4F6BED 0%, #7C5CBF 100%);
-    box-shadow: 0 2px 8px rgba(79, 107, 237, 0.32);
+    background: #10B981;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.24);
     pointer-events: none;
   }
   .doc-thumb {
     height: 148px;
-    background: #f8fafc;
-    background-image: radial-gradient(#dbe3ee 1px, transparent 1px);
+    background: #F7F8FA;
+    background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
     background-size: 16px 16px;
     border-bottom: 1px solid var(--border);
     display: flex;
@@ -661,7 +667,7 @@
     transition: all 0.14s ease;
   }
   .mm-doc-title-input:hover { border-color: var(--border-strong); }
-  .mm-doc-title-input:focus { border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(79, 107, 237, 0.12); }
+  .mm-doc-title-input:focus { border-color: var(--primary); background: #ffffff; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14); }
 
   .save-indicator {
     display: inline-flex;
@@ -767,8 +773,8 @@
     min-height: 0;
     position: relative;
     overflow: hidden;
-    background-color: #f8fafc;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-color: #FFFFFF;
+    background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
     background-size: 22px 22px;
     cursor: grab;
     user-select: none;
@@ -801,13 +807,13 @@
     pointer-events: auto;
     transition: fill 0.12s ease, stroke 0.12s ease;
   }
-  .mm-edge-handle:hover { fill: rgba(79, 107, 237, 0.25); stroke: #4F6BED; }
+  .mm-edge-handle:hover { fill: rgba(16, 185, 129, 0.22); stroke: #10B981; }
 
   /* 框选虚线框 */
   .mm-marquee {
     position: absolute;
-    border: 1.5px dashed #4F6BED;
-    background: rgba(79, 107, 237, 0.14);
+    border: 1.5px dashed #10B981;
+    background: rgba(16, 185, 129, 0.12);
     border-radius: 4px;
     pointer-events: none;
     z-index: 40;
@@ -858,7 +864,7 @@
   .mm-node.has-custom-width { max-width: none; }
   .mm-node.has-custom-size { overflow: hidden; }
   .mm-node:hover { box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10); }
-  .mm-node.selected { box-shadow: 0 0 0 2.5px #4F6BED, 0 6px 18px rgba(79, 107, 237, 0.22); }
+  .mm-node.selected { box-shadow: 0 0 0 2.5px #10B981, 0 6px 18px rgba(16, 185, 129, 0.18); }
 
   .mm-node-scroll {
     display: flex;
@@ -925,7 +931,7 @@
     z-index: 6;
     transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
   }
-  .mm-port:hover { transform: scale(1.32); border-color: #4F6BED; background: #eef2ff; }
+  .mm-port:hover { transform: scale(1.32); border-color: #10B981; background: #ECFDF5; }
   .mm-port-in { left: -7px; }
   .mm-port-out { right: -7px; }
 
@@ -989,19 +995,19 @@
   .mm-ab-ratio-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
   .mm-artboard-box {
     position: absolute; box-sizing: border-box;
-    border: 2px solid #2563EB; background: rgba(37, 99, 235, 0.04);
+    border: 2px solid #10B981; background: rgba(16, 185, 129, 0.04);
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 99999px rgba(15, 23, 42, 0.18);
     z-index: 25; pointer-events: auto; cursor: move;
   }
   .mm-artboard-label {
     position: absolute; top: -26px; left: 0; height: 22px; padding: 0 8px;
-    border-radius: 5px; background: #2563EB; color: #ffffff;
+    border-radius: 5px; background: #10B981; color: #ffffff;
     font-size: 11px; font-weight: 600; display: inline-flex; align-items: center;
     white-space: nowrap; pointer-events: none;
   }
   .mm-ab-handle {
     position: absolute; width: 10px; height: 10px; background: #ffffff;
-    border: 2px solid #2563EB; border-radius: 2px; z-index: 28;
+    border: 2px solid #10B981; border-radius: 2px; z-index: 28;
   }
   .mm-ab-handle[data-ab-dir="nw"] { left: -6px; top: -6px; cursor: nwse-resize; }
   .mm-ab-handle[data-ab-dir="n"]  { left: 50%; top: -6px; margin-left: -5px; cursor: ns-resize; }
@@ -1130,7 +1136,7 @@
     background: var(--surface-subtle); transition: all 0.14s ease;
   }
   .ppi-card:hover { border-color: var(--border-strong); }
-  .ppi-card.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(79, 107, 237, 0.14); }
+  .ppi-card.active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.14); }
   .ppi-live-summary {
     display: flex; flex-direction: column; gap: 6px; padding: 10px 12px;
     border-radius: var(--r-md); border: 1px solid var(--border);
@@ -1159,26 +1165,34 @@
 
   .modal-backdrop {
     position: fixed; inset: 0; z-index: 480;
-    background: rgba(15, 23, 42, 0.45);
+    background: rgba(15, 23, 42, 0.42);
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 100%; max-width: 520px; background: var(--surface);
+    width: 100%; max-width: 520px; background: #FFFFFF;
     border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
-    border: 1px solid var(--border); overflow: hidden;
+    border: 1px solid #EAECEF; overflow: hidden;
     display: flex; flex-direction: column; max-height: 88vh;
   }
   .modal-head {
-    padding: 13px 16px; border-bottom: 1px solid var(--border);
+    padding: 13px 16px; border-bottom: 1px solid #EAECEF;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .modal-title { font-size: 14px; font-weight: 700; }
+  .modal-title { font-size: 14px; font-weight: 700; color: #1F2937; }
+  .modal-close-btn {
+    width: 28px; height: 28px; border-radius: 6px; border: none;
+    background: transparent; color: #6B7280; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .modal-close-btn:hover { background: #F3F4F6; color: #1F2937; }
   .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
   .modal-foot {
-    padding: 10px 16px; border-top: 1px solid var(--border);
-    background: var(--surface-subtle); display: flex; justify-content: flex-end; gap: 8px;
+    padding: 10px 16px; border-top: 1px solid #EAECEF;
+    background: #FFFFFF; display: flex; justify-content: flex-end; gap: 8px;
   }
+  .modal-foot:empty { display: none; }
 
   .lightbox {
     position: fixed; inset: 0; z-index: 520; background: rgba(15, 23, 42, 0.86);
@@ -1190,7 +1204,7 @@
   .toast {
     position: fixed; bottom: 26px; left: 50%;
     transform: translateX(-50%) translateY(10px);
-    background: #0f172a; color: #fff; padding: 8px 16px; border-radius: var(--r-md);
+    background: #1F2937; color: #fff; padding: 8px 16px; border-radius: var(--r-md);
     font-size: 12px; font-weight: 500; opacity: 0; pointer-events: none;
     transition: opacity 0.18s ease, transform 0.18s ease; z-index: 600;
   }
@@ -1221,33 +1235,36 @@
       </div>
 
       <div class="home-cta-group">
-        <button type="button" class="home-cta-primary" id="btnHomeNewMap">➕ 新建思维导图</button>
-        <button type="button" class="home-cta-secondary" id="btnHomeImportFeishu">📥 飞书 / 本地文件导入</button>
+        <button type="button" class="home-cta-primary" id="btnHomeNewMap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>新建思维导图</span>
+        </button>
+        <button type="button" class="home-cta-secondary" id="btnHomeImportFeishu">飞书 / 本地文件导入</button>
       </div>
 
       <nav class="home-nav">
         <button type="button" class="home-nav-item active" id="navHomeRecent">
-          <span>🏠 主页 · 最近文档</span>
+          <span>主页 · 最近文档</span>
           <span class="home-nav-count" id="homeDocCount">0</span>
         </button>
       </nav>
 
       <div class="storage-panel">
         <div class="storage-panel-head">
-          <span>💾 数据存储路径</span>
-          <span id="storageCountBadge" style="color:#60a5fa;font-weight:600;">0 个文件</span>
+          <span>数据存储路径</span>
+          <span id="storageCountBadge" style="color:var(--primary);font-weight:600;">0 个文件</span>
         </div>
         <div class="storage-path-box" id="storagePathText" title="">正在读取路径...</div>
         <div class="storage-btn-col">
-          <button type="button" class="storage-btn" id="btnStorageOpen">📂 打开所在文件夹</button>
-          <button type="button" class="storage-btn" id="btnStorageMigrate">🚚 更改存储路径（自动迁移）</button>
-          <button type="button" class="storage-btn" id="btnStorageLoadExisting">📥 加载已有路径（跨电脑识别）</button>
+          <button type="button" class="storage-btn" id="btnStorageOpen">打开所在文件夹</button>
+          <button type="button" class="storage-btn" id="btnStorageMigrate">更改存储路径（自动迁移）</button>
+          <button type="button" class="storage-btn" id="btnStorageLoadExisting">加载已有路径（跨电脑识别）</button>
         </div>
       </div>
 
       <div class="home-about-row">
-        <button type="button" class="home-about-btn" id="btnHomeDonate">☕ 打赏</button>
-        <button type="button" class="home-about-btn" id="btnHomeAboutFeedback">ℹ️ 关于 / 反馈</button>
+        <button type="button" class="home-about-btn" id="btnHomeDonate">打赏</button>
+        <button type="button" class="home-about-btn" id="btnHomeAboutFeedback">关于 / 反馈</button>
       </div>
     </aside>
 
@@ -1257,7 +1274,9 @@
           <div class="home-header-title">最近使用 / 全部导图</div>
         </div>
         <div class="home-search-wrap">
-          <span class="home-search-icon">🔍</span>
+          <span class="home-search-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </span>
           <input type="text" class="home-search-input" id="homeSearchInput" placeholder="搜索导图标题...">
         </div>
       </header>
@@ -1271,28 +1290,28 @@
   <section class="app-view editor-view" id="viewEditor">
     <div class="mm-toolbar">
       <div class="mm-toolbar-group">
-        <button type="button" class="btn btn-sm" id="btnBackHome" title="保存并返回主页">🏠 主页</button>
+        <button type="button" class="btn btn-sm" id="btnBackHome" title="保存并返回主页">主页</button>
         <input type="text" class="mm-doc-title-input" id="mmDocTitleInput" value="未命名思维导图" title="点击修改导图标题">
-        <button type="button" class="btn btn-sm" id="btnMmResetManual" style="display:none;color:#4F6BED;border-color:#c7d2fe;background:#eef2ff;" title="一键还原操作手册初始排版">🔄 恢复默认示意</button>
-        <button type="button" class="btn btn-sm btn-primary" id="btnMmAddChild">➕ 添加子节点</button>
-        <button type="button" class="btn btn-sm" id="btnMmAddFrame">📦 新建画框</button>
-        <button type="button" class="btn btn-sm" id="btnMmUndo" disabled title="撤回上一步 (Ctrl+Z)">↩️ 撤回</button>
-        <button type="button" class="btn btn-sm" id="btnMmAutoLayout">✨ 自动排布</button>
-        <button type="button" class="btn btn-sm" id="btnMmFitAll">🖼️ 显示全部</button>
-        <button type="button" class="btn btn-sm" id="btnMmArtboard">📐 画布工具</button>
-        <button type="button" class="btn btn-sm" id="btnMmExportJpg">📷 导出 JPG</button>
-        <button type="button" class="btn btn-sm" id="btnEditorImportFeishu">📥 飞书导入</button>
+        <button type="button" class="btn btn-sm" id="btnMmResetManual" style="display:none;color:var(--primary);border-color:var(--primary-border);background:var(--primary-soft);" title="一键还原操作手册初始排版">恢复默认示意</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnMmAddChild">添加子节点</button>
+        <button type="button" class="btn btn-sm" id="btnMmAddFrame">新建画框</button>
+        <button type="button" class="btn btn-sm" id="btnMmUndo" disabled title="撤回上一步 (Ctrl+Z)">撤回</button>
+        <button type="button" class="btn btn-sm" id="btnMmAutoLayout">自动排布</button>
+        <button type="button" class="btn btn-sm" id="btnMmFitAll">显示全部</button>
+        <button type="button" class="btn btn-sm" id="btnMmArtboard">画布工具</button>
+        <button type="button" class="btn btn-sm" id="btnMmExportJpg">导出 JPG</button>
+        <button type="button" class="btn btn-sm" id="btnEditorImportFeishu">飞书导入</button>
         <div class="mm-theme-seg" id="mmThemeSeg">
           <button type="button" class="mm-theme-btn active" data-theme="default">默认风格</button>
           <button type="button" class="mm-theme-btn" data-theme="gradient">主体色渐变</button>
         </div>
-        <button type="button" class="btn btn-sm" id="btnMmGradPanel" style="display:none">🎨 渐变条</button>
+        <button type="button" class="btn btn-sm" id="btnMmGradPanel" style="display:none">渐变条</button>
       </div>
       <div class="mm-toolbar-group">
         <span class="save-indicator" id="saveIndicator"><span class="save-dot"></span><span id="saveStatusText">已自动保存</span></span>
         <span class="pill" id="mmZoomLabel">100%</span>
-        <button type="button" class="btn btn-xs" id="btnEditorDonate" title="赞赏支持作者">☕ 打赏</button>
-        <button type="button" class="btn btn-xs" id="btnEditorAboutFeedback" title="关于本工具与意见反馈">ℹ️ 关于 / 反馈</button>
+        <button type="button" class="btn btn-xs" id="btnEditorDonate" title="赞赏支持作者">打赏</button>
+        <button type="button" class="btn btn-xs" id="btnEditorAboutFeedback" title="关于本工具与意见反馈">关于 / 反馈</button>
       </div>
     </div>
 
@@ -1324,22 +1343,22 @@
         <button type="button" class="btn btn-xs" data-align="top">顶对齐</button>
         <button type="button" class="btn btn-xs" data-align="centerY">垂直居中</button>
         <button type="button" class="btn btn-xs" data-align="distribute">等距分布</button>
-        <button type="button" class="btn btn-xs" data-align="color">🎨 批量改色</button>
-        <button type="button" class="btn btn-xs btn-primary" data-align="wrapFrame">📦 画框包裹</button>
-        <button type="button" class="btn btn-xs btn-danger" data-align="delete">🗑️ 批量删除</button>
+        <button type="button" class="btn btn-xs" data-align="color">批量改色</button>
+        <button type="button" class="btn btn-xs btn-primary" data-align="wrapFrame">画框包裹</button>
+        <button type="button" class="btn btn-xs btn-danger" data-align="delete">批量删除</button>
         <button type="button" class="btn btn-xs" data-align="clear">取消选中</button>
       </div>
 
       <div class="mm-artboard-bar" id="mmArtboardBar">
-        <span class="pill pill-primary">📐 画布比例</span>
+        <span class="pill pill-primary">画布比例</span>
         <button type="button" class="btn btn-xs mm-ab-ratio-btn active" data-ab-ratio="free">自由比例</button>
         <button type="button" class="btn btn-xs mm-ab-ratio-btn" data-ab-ratio="16:9">16:9</button>
         <button type="button" class="btn btn-xs mm-ab-ratio-btn" data-ab-ratio="4:3">4:3</button>
         <button type="button" class="btn btn-xs mm-ab-ratio-btn" data-ab-ratio="1:1">1:1</button>
         <button type="button" class="btn btn-xs mm-ab-ratio-btn" data-ab-ratio="3:4">3:4</button>
         <button type="button" class="btn btn-xs mm-ab-ratio-btn" data-ab-ratio="9:16">9:16</button>
-        <button type="button" class="btn btn-xs" id="btnAbFitAll">🎯 一键包络全部节点</button>
-        <button type="button" class="btn btn-xs btn-primary" id="btnAbExport">📷 导出 JPG</button>
+        <button type="button" class="btn btn-xs" id="btnAbFitAll">一键包络全部节点</button>
+        <button type="button" class="btn btn-xs btn-primary" id="btnAbExport">导出 JPG</button>
         <button type="button" class="btn btn-xs" id="btnAbExit">退出</button>
       </div>
 
@@ -1357,12 +1376,12 @@
 
   <div id="frame-color-popover" role="dialog" aria-label="画框调色浮窗">
     <div class="fcp-head">
-      <span>🎨 画框颜色</span>
+      <span>画框颜色</span>
       <span class="fcp-hex-pill" id="fcpHexLabel">#3B82F6</span>
     </div>
     <div class="fcp-swatches" id="fcpSwatches"></div>
     <div class="fcp-custom-btn" title="点击打开系统取色器">
-      <span>🌈 自定义颜色</span>
+      <span>自定义颜色</span>
       <input type="color" id="fcpCustomInput" value="#3B82F6" aria-label="自定义画框颜色">
     </div>
   </div>
@@ -1371,7 +1390,9 @@
     <div class="modal">
       <div class="modal-head">
         <span class="modal-title" id="modalTitle">提示</span>
-        <button type="button" class="btn btn-xs" id="btnModalClose">关闭</button>
+        <button type="button" class="modal-close-btn" id="btnModalClose" title="关闭" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-foot" id="modalFoot"></div>
@@ -2093,9 +2114,8 @@
     if (!filtered.length) {
       el.homeDocGrid.innerHTML = `
         <div class="home-empty">
-          <div style="font-size:36px;">🧠</div>
           <div style="font-size:15px;font-weight:700;color:var(--text);">${q ? '未找到匹配的思维导图' : '当前存储目录暂无导图文档'}</div>
-          <div style="font-size:12.5px;color:var(--text-muted);">${q ? '试试其他关键词，或清空搜索框' : '点击左侧「➕ 新建思维导图」，或「📥 加载已有路径」导入其他电脑的导图文件夹'}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">${q ? '试试其他关键词，或清空搜索框' : '点击左侧「新建思维导图」，或「加载已有路径」导入其他电脑的导图文件夹'}</div>
         </div>
       `;
       return;
@@ -2120,7 +2140,7 @@
         img.alt = item.title;
         thumb.appendChild(img);
       } else {
-        thumb.innerHTML += `<div class="doc-thumb-placeholder"><span style="font-size:26px;">${isBuiltin ? '📖' : '🗺️'}</span><span>${item.nodeCount || 0} 个节点</span></div>`;
+        thumb.innerHTML += `<div class="doc-thumb-placeholder"><span>${isBuiltin ? '操作手册' : '思维导图'}</span><span>${item.nodeCount || 0} 个节点</span></div>`;
       }
 
       const info = document.createElement('div');
@@ -2141,7 +2161,7 @@
         btnRen.type = 'button';
         btnRen.className = 'doc-act-btn';
         btnRen.title = '重命名';
-        btnRen.textContent = '✏️';
+        btnRen.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
         btnRen.addEventListener('click', (ev) => {
           ev.stopPropagation();
           openRenameMapModal(item);
@@ -2151,7 +2171,7 @@
         btnDel.type = 'button';
         btnDel.className = 'doc-act-btn danger';
         btnDel.title = '删除导图';
-        btnDel.textContent = '🗑️';
+        btnDel.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>';
         btnDel.addEventListener('click', (ev) => {
           ev.stopPropagation();
           confirmDeleteMap(item);
@@ -2360,7 +2380,7 @@
         className: 'btn-primary',
         onClick: async () => {
           const line = progBody.querySelector('#migStatusLine');
-          line.textContent = '⏳ 正在复制文件并逐一校验完整性，请稍候...';
+          line.textContent = '正在复制文件并逐一校验完整性，请稍候...';
           try {
             const migRes = await fetch('/api/storage/migrate', {
               method: 'POST',
@@ -2377,7 +2397,7 @@
           } catch (err) {
             line.style.background = 'var(--danger-soft)';
             line.style.color = 'var(--danger)';
-            line.textContent = '❌ 迁移失败（原路径数据完好无损）：' + (err.message || err);
+            line.textContent = '迁移失败（原路径数据完好无损）：' + (err.message || err);
           }
         }
       }
@@ -2787,7 +2807,7 @@
       colorBtn.type = 'button';
       colorBtn.className = 'mm-frame-color-btn';
       colorBtn.title = '修改画框颜色';
-      colorBtn.textContent = '🎨';
+      colorBtn.textContent = '调色';
       colorBtn.addEventListener('mousedown', (e) => e.stopPropagation());
       colorBtn.addEventListener('click', (e) => { e.stopPropagation(); openFrameColorPopover(frame, e.clientX, e.clientY); });
       fEl.appendChild(colorBtn);
@@ -3018,11 +3038,11 @@
     const btnScopeSub = document.createElement('button');
     btnScopeSub.type = 'button';
     btnScopeSub.className = 'color-scope-btn active';
-    btnScopeSub.textContent = '🌿 影响子级（渐淡）';
+    btnScopeSub.textContent = '影响子级（渐淡）';
     const btnScopeSelf = document.createElement('button');
     btnScopeSelf.type = 'button';
     btnScopeSelf.className = 'color-scope-btn';
-    btnScopeSelf.textContent = '🔒 仅改当前节点';
+    btnScopeSelf.textContent = '仅改当前节点';
     scopeSeg.append(btnScopeSub, btnScopeSelf);
 
     const fadeBox = document.createElement('div');
@@ -3071,7 +3091,7 @@
     const btnReset = document.createElement('button');
     btnReset.type = 'button';
     btnReset.className = 'btn btn-xs';
-    btnReset.textContent = '🔄 恢复继承';
+    btnReset.textContent = '恢复继承';
     btnReset.addEventListener('click', () => {
       if (!ncpSession) return;
       if (ncpSession.preSnapshot) pushUndoSnapshot(ncpSession.preSnapshot);
@@ -4161,29 +4181,29 @@
       const targets = [...mmSelectedIds].map(getNodeById).filter(Boolean);
       const frames = ensureMindmapFrames();
       const items = [
-        { label: '✏️ 编辑文字', onClick: () => openNodeTextEditor(node) },
-        { label: targets.length > 1 ? `🎨 批量自定义颜色 (${targets.length})` : '🎨 自定义颜色与作用域', onClick: () => openCustomColorModal(targets, e.clientX, e.clientY) },
-        { label: node.image ? '🖼️ 更换图片' : '🖼️ 添加图片', onClick: () => { mmImagePickerNodeId = node.id; el.hiddenImagePicker.value = ''; el.hiddenImagePicker.click(); } }
+        { label: '编辑文字', onClick: () => openNodeTextEditor(node) },
+        { label: targets.length > 1 ? `批量自定义颜色 (${targets.length})` : '自定义颜色与作用域', onClick: () => openCustomColorModal(targets, e.clientX, e.clientY) },
+        { label: node.image ? '更换图片' : '添加图片', onClick: () => { mmImagePickerNodeId = node.id; el.hiddenImagePicker.value = ''; el.hiddenImagePicker.click(); } }
       ];
-      if (node.image) items.push({ label: '🧹 移除图片', onClick: () => { pushUndoSnapshot(); node.image = ''; renderMindmap(); scheduleAutoSave(); } });
-      if (!node.isRoot && node.parentId) items.push({ label: '🔌 断开父级连线', onClick: () => { pushUndoSnapshot(); node.parentId = null; node.color = ''; renderMindmap(); scheduleAutoSave(); } });
+      if (node.image) items.push({ label: '移除图片', onClick: () => { pushUndoSnapshot(); node.image = ''; renderMindmap(); scheduleAutoSave(); } });
+      if (!node.isRoot && node.parentId) items.push({ label: '断开父级连线', onClick: () => { pushUndoSnapshot(); node.parentId = null; node.color = ''; renderMindmap(); scheduleAutoSave(); } });
 
-      items.push({ label: targets.length > 1 ? `📦 用新画框包裹选中节点 (${targets.length})` : '📦 用新画框包裹选中节点', onClick: () => createSmartFrameFromNodes(targets, null) });
+      items.push({ label: targets.length > 1 ? `用新画框包裹选中节点 (${targets.length})` : '用新画框包裹选中节点', onClick: () => createSmartFrameFromNodes(targets, null) });
       frames.forEach(f => {
         items.push({
-          label: `📌 绑定到画框：${f.title || '分组画框'}`,
+          label: `绑定到画框：${f.title || '分组画框'}`,
           onClick: () => { pushUndoSnapshot(); targets.forEach(n => { n.frameId = f.id; }); renderMindmap(); scheduleAutoSave(); showToast(`已绑定到「${f.title}」`); }
         });
       });
       if (targets.some(n => Boolean(n.frameId))) {
         items.push({
-          label: '🔓 解除画框绑定',
+          label: '解除画框绑定',
           onClick: () => { pushUndoSnapshot(); targets.forEach(n => { n.frameId = null; }); renderMindmap(); scheduleAutoSave(); showToast('已解除画框绑定'); }
         });
       }
       if (!node.isRoot || targets.some(n => !n.isRoot)) {
         items.push({
-          label: targets.length > 1 ? `🗑️ 批量删除 (${targets.filter(n => !n.isRoot).length})` : '🗑️ 删除节点',
+          label: targets.length > 1 ? `批量删除 (${targets.filter(n => !n.isRoot).length})` : '删除节点',
           danger: true,
           onClick: () => deleteMindmapNodes(targets.map(n => n.id))
         });
@@ -4197,10 +4217,10 @@
       const frame = getFrameById(fEl.dataset.frameId);
       if (!frame) return;
       showCtxMenu(e.clientX, e.clientY, [
-        { label: '✏️ 重命名画框', onClick: () => openFrameRenameModal(frame) },
-        { label: '🎨 修改画框颜色', onClick: (ev) => openFrameColorPopover(frame, (ev && ev.clientX) || e.clientX, (ev && ev.clientY) || e.clientY) },
-        { label: '🔓 解除框内全部绑定', onClick: () => { pushUndoSnapshot(); currentMap.nodes.forEach(n => { if (n.frameId === frame.id) n.frameId = null; }); renderMindmap(); scheduleAutoSave(); showToast('已解除框内全部绑定'); } },
-        { label: '🗑️ 删除画框（保留内部节点）', danger: true, onClick: () => deleteSmartFrame(frame) }
+        { label: '重命名画框', onClick: () => openFrameRenameModal(frame) },
+        { label: '修改画框颜色', onClick: (ev) => openFrameColorPopover(frame, (ev && ev.clientX) || e.clientX, (ev && ev.clientY) || e.clientY) },
+        { label: '解除框内全部绑定', onClick: () => { pushUndoSnapshot(); currentMap.nodes.forEach(n => { if (n.frameId === frame.id) n.frameId = null; }); renderMindmap(); scheduleAutoSave(); showToast('已解除框内全部绑定'); } },
+        { label: '删除画框（保留内部节点）', danger: true, onClick: () => deleteSmartFrame(frame) }
       ]);
       return;
     }
@@ -4208,7 +4228,7 @@
     const pt = screenToCanvas(e.clientX, e.clientY);
     showCtxMenu(e.clientX, e.clientY, [
       {
-        label: '➕ 在此处新建节点',
+        label: '在此处新建节点',
         onClick: () => {
           pushUndoSnapshot();
           const hitF = findFrameAtPoint(pt.x, pt.y);
@@ -4219,9 +4239,9 @@
           scheduleAutoSave();
         }
       },
-      { label: '📦 在此处新建画框', onClick: () => createSmartFrameFromNodes(null, pt) },
-      { label: '✨ 自动排布', onClick: autoLayoutMindmap },
-      { label: '🖼️ 显示全部', onClick: fitAllNodesToView }
+      { label: '在此处新建画框', onClick: () => createSmartFrameFromNodes(null, pt) },
+      { label: '自动排布', onClick: autoLayoutMindmap },
+      { label: '显示全部', onClick: fitAllNodesToView }
     ]);
   });
 
@@ -4551,7 +4571,7 @@
     wrap.querySelectorAll('.ppi-card').forEach(c => c.addEventListener('click', () => { selectedPpi = Number(c.dataset.ppi); syncMeta(); }));
     openModal('导出高清 JPG 图片', wrap, [
       { label: '取消', onClick: closeModal },
-      { label: '📷 立即导出 JPG', className: 'btn-primary', onClick: async () => { closeModal(); await exportMindmapToJpg(selectedPpi); } }
+      { label: '立即导出 JPG', className: 'btn-primary', onClick: async () => { closeModal(); await exportMindmapToJpg(selectedPpi); } }
     ]);
   }
 
@@ -4585,7 +4605,7 @@
         <button type="button" class="btn btn-primary" id="btnFetchFeishuUrl">解析链接</button>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
-        <button type="button" class="btn" id="btnPickLocalFeishu">📂 选择本地 .html / .opml / .mm 文件</button>
+        <button type="button" class="btn" id="btnPickLocalFeishu">选择本地 .html / .opml / .mm 文件</button>
         <span id="importStatusTip" style="font-size:12px;color:var(--text-muted);"></span>
       </div>
     `;
@@ -4713,16 +4733,15 @@
     wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;align-items:stretch;';
     const intro = document.createElement('div');
     intro.style.cssText = 'font-size:13px;color:var(--text-secondary);text-align:center;line-height:1.6;';
-    intro.textContent = '如果这个免费离线工具帮到了你，欢迎请作者喝杯咖啡 ☕';
+    intro.textContent = '如果这个免费离线工具帮到了你，欢迎请作者喝杯咖啡';
     wrap.append(intro, createDonateGridElement(meta.donateAssets));
-    openModal('☕ 赞赏支持作者', wrap, [{ label: '关闭', className: 'btn-primary', onClick: closeModal }]);
+    openModal('赞赏支持作者', wrap, []);
   }
 
   async function openAboutFeedbackModal() {
     const meta = await fetchAppMeta();
     const verText = 'v' + String(meta.version || '1.0.5').replace(/^v/i, '');
-    const repoUrl = meta.githubUrl || 'https://github.com/Bluen01/mindmap-workbench';
-    const downloadUrl = meta.downloadUrl || 'https://github.com/Bluen01/mindmap-workbench/releases/latest/download/MindMapWorkbench.exe';
+    const learnMoreUrl = 'https://tools.bluen01.ccwu.cc/?from=mindmap';
 
     const wrap = document.createElement('div');
     wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;';
@@ -4732,17 +4751,16 @@
     secAbout.className = 'about-sec';
     secAbout.innerHTML = `
       <div class="about-sec-title">
-        <span>🧠 思维导图工作台 <span class="pill pill-primary" style="margin-left:4px;">${escapeHtml(verText)}</span></span>
+        <span>思维导图工作台 <span class="pill pill-primary" style="margin-left:4px;">${escapeHtml(verText)}</span></span>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-xs" id="btnCheckUpdate">🔄 检查更新</button>
-          <button type="button" class="btn btn-xs" id="btnCopyDownloadUrl">📥 复制下载链接</button>
-          <button type="button" class="btn btn-xs" id="btnOpenRepoUrl">🔗 GitHub</button>
+          <button type="button" class="btn btn-xs" id="btnCheckUpdate">检查更新</button>
+          <button type="button" class="btn btn-xs" id="btnLearnMore">了解更多</button>
         </div>
       </div>
       <div style="font-size:12px;color:var(--text-secondary);">零外部依赖 · 纯本地离线自由画布思维导图桌面工具，支持 PS 级配色、智能分组画框与 300 PPI 高清导出。</div>
       <div class="update-box" id="updateBox"></div>
       <div class="about-privacy-box">
-        🔒 <strong>隐私承诺：</strong>本工具纯本地离线运行，所有导图与数据 100% 保存在您的本地文件夹中，绝无任何后台静默联网或数据上传；仅在您主动点击「发送反馈」或「检查更新」时，才会发起单次网络请求。
+        <strong>隐私承诺：</strong>本工具纯本地离线运行，所有导图与数据 100% 保存在您的本地文件夹中，绝无任何后台静默联网或数据上传；仅在您主动点击「发送反馈」或「检查更新」时，才会发起单次网络请求。
       </div>
     `;
 
@@ -4750,66 +4768,32 @@
     const secFb = document.createElement('div');
     secFb.className = 'about-sec';
     secFb.innerHTML = `
-      <div class="about-sec-title"><span>💬 意见反馈 / 需求提交</span></div>
+      <div class="about-sec-title"><span>意见反馈 / 需求提交</span></div>
       <textarea class="textarea" id="fbContentInput" style="height:92px;" placeholder="欢迎提交 Bug 反馈、功能建议，或写下您的专属工作流定制需求..."></textarea>
       <input type="text" class="input" id="fbContactInput" placeholder="您的微信 / 邮箱（选填，如需回复或沟通定制需求请填写）">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <span style="font-size:11px;color:var(--text-muted);">提交时自动附带 [思维导图工作台] 来源标识</span>
-        <button type="button" class="btn btn-sm btn-primary" id="btnSubmitFeedback">📨 发送反馈</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnSubmitFeedback">发送反馈</button>
       </div>
       <div class="about-fb-status" id="fbStatusBox"></div>
     `;
 
     wrap.append(secAbout, secFb);
 
-    // 最新安装包永久直链复制与 GitHub 仓库跳转
-    const btnCopyDl = wrap.querySelector('#btnCopyDownloadUrl');
-    btnCopyDl.addEventListener('click', async () => {
-      let copied = false;
-      try {
-        if (window.pywebview && window.pywebview.api && typeof window.pywebview.api.copy_to_clipboard === 'function') {
-          await window.pywebview.api.copy_to_clipboard(downloadUrl);
-          copied = true;
-        }
-      } catch (_) {}
-      if (!copied && IS_HTTP) {
+    // 了解更多：调用系统默认浏览器打开官网
+    wrap.querySelector('#btnLearnMore').addEventListener('click', async () => {
+      if (IS_HTTP) {
         try {
-          const r = await fetch('/api/clipboard/copy', {
+          const r = await fetch('/api/open-url', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: downloadUrl })
+            body: JSON.stringify({ url: learnMoreUrl })
           });
-          const d = await r.json();
-          if (d && d.ok) copied = true;
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d && d.ok) return;
         } catch (_) {}
       }
-      if (!copied) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(downloadUrl);
-            copied = true;
-          } else {
-            const t = document.createElement('textarea');
-            t.value = downloadUrl;
-            t.style.cssText = 'position:fixed;top:-9999px;';
-            document.body.appendChild(t);
-            t.select();
-            copied = document.execCommand('copy');
-            t.remove();
-          }
-        } catch (_) {}
-      }
-      if (copied) {
-        showToast('✅ 已复制下载链接，粘贴到任意浏览器即可直接下载');
-        const origText = btnCopyDl.textContent;
-        btnCopyDl.textContent = '✅ 已复制';
-        setTimeout(() => { btnCopyDl.textContent = origText; }, 1800);
-      } else {
-        showToast('复制失败，请手动访问：' + downloadUrl);
-      }
-    });
-    wrap.querySelector('#btnOpenRepoUrl').addEventListener('click', () => {
-      window.open(repoUrl, '_blank', 'noopener,noreferrer');
+      window.open(learnMoreUrl, '_blank', 'noopener,noreferrer');
     });
 
     // 手动检查 GitHub Releases 更新 + 进度条下载新版 .exe
@@ -4819,20 +4803,20 @@
       btnCheckUpd.disabled = true;
       btnCheckUpd.textContent = '检查中...';
       updBox.className = 'update-box visible';
-      updBox.innerHTML = '<span style="color:var(--text-secondary);">⏳ 正在连接 GitHub Releases 检查最新版本...</span>';
+      updBox.innerHTML = '<span style="color:var(--text-secondary);">正在连接 GitHub Releases 检查最新版本...</span>';
       try {
         const res = await fetch('/api/update/check', { method: 'POST' });
         const data = await res.json();
         if (!data.ok) {
-          updBox.innerHTML = `<span style="color:#b45309;">⚠️ ${escapeHtml(data.error || '当前无网络连接，请检查网络后再试')}</span>`;
+          updBox.innerHTML = `<span style="color:#b45309;">${escapeHtml(data.error || '当前无网络连接，请检查网络后再试')}</span>`;
         } else if (!data.hasUpdate) {
-          updBox.innerHTML = `<span style="color:#15803d;">✅ 当前已是最新版本（v${escapeHtml(data.currentVersion)}）${data.note ? ' · ' + escapeHtml(data.note) : ''}</span>`;
+          updBox.innerHTML = `<span style="color:#15803d;">当前已是最新版本（v${escapeHtml(data.currentVersion)}）${data.note ? ' · ' + escapeHtml(data.note) : ''}</span>`;
         } else {
           updBox.innerHTML = `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <strong style="color:var(--primary);">🎉 发现新版本 v${escapeHtml(data.latestVersion)}</strong>
+              <strong style="color:var(--primary);">发现新版本 v${escapeHtml(data.latestVersion)}</strong>
               ${data.downloadUrl
-                ? '<button type="button" class="btn btn-xs btn-primary" id="btnStartUpdDl">⬇️ 立即下载新版</button>'
+                ? '<button type="button" class="btn btn-xs btn-primary" id="btnStartUpdDl">立即下载新版</button>'
                 : `<button type="button" class="btn btn-xs btn-primary" id="btnOpenReleasePage">前往 Release 页面</button>`}
             </div>
             ${data.releaseNotes ? `<div style="color:var(--text-secondary);white-space:pre-wrap;max-height:72px;overflow-y:auto;">${escapeHtml(data.releaseNotes)}</div>` : ''}
@@ -4855,7 +4839,7 @@
               if (readyToInstall) {
                 btnDl.disabled = true;
                 btnDl.textContent = '正在重启安装...';
-                progText.innerHTML = '<span style="color:var(--primary);">🚀 正在保存当前导图并替换新版程序，窗口即将自动重启...</span>';
+                progText.innerHTML = '<span style="color:var(--primary);">正在保存当前导图并替换新版程序，窗口即将自动重启...</span>';
                 try {
                   if (currentMap) await saveMapNow(false);
                   const instRes = await fetch('/api/update/install', { method: 'POST' });
@@ -4864,14 +4848,14 @@
                     showToast('正在安装新版并重启...');
                     setTimeout(() => { try { window.close(); } catch (_) {} }, 250);
                   } else {
-                    progText.innerHTML = `<span style="color:#b45309;">⚠️ ${escapeHtml((instData && instData.error) || '安装启动失败')}</span>`;
+                    progText.innerHTML = `<span style="color:#b45309;">${escapeHtml((instData && instData.error) || '安装启动失败')}</span>`;
                     btnDl.disabled = false;
-                    btnDl.textContent = '🚀 立即安装并重启';
+                    btnDl.textContent = '立即安装并重启';
                   }
                 } catch (_) {
-                  progText.innerHTML = '<span style="color:var(--danger);">❌ 触发安装失败，请稍后重试</span>';
+                  progText.innerHTML = '<span style="color:var(--danger);">触发安装失败，请稍后重试</span>';
                   btnDl.disabled = false;
-                  btnDl.textContent = '🚀 立即安装并重启';
+                  btnDl.textContent = '立即安装并重启';
                 }
                 return;
               }
@@ -4895,13 +4879,13 @@
                   if (ps.status === 'done') {
                     clearInterval(poll);
                     progFill.style.width = '100%';
-                    progText.innerHTML = '<span style="color:#15803d;">✅ 新版安装包已就绪，点击右侧按钮一键覆盖并重启</span>';
+                    progText.innerHTML = '<span style="color:#15803d;">新版安装包已就绪，点击右侧按钮一键覆盖并重启</span>';
                     readyToInstall = true;
                     btnDl.disabled = false;
-                    btnDl.textContent = '🚀 立即安装并重启';
+                    btnDl.textContent = '立即安装并重启';
                   } else if (ps.status === 'error') {
                     clearInterval(poll);
-                    progText.innerHTML = `<span style="color:var(--danger);">❌ ${escapeHtml(ps.error || '下载失败')}</span>`;
+                    progText.innerHTML = `<span style="color:var(--danger);">${escapeHtml(ps.error || '下载失败')}</span>`;
                     btnDl.disabled = false;
                     btnDl.textContent = '重试下载';
                   } else {
@@ -4915,10 +4899,10 @@
           }
         }
       } catch (_) {
-        updBox.innerHTML = '<span style="color:#b45309;">⚠️ 当前无网络连接，请检查网络后再试</span>';
+        updBox.innerHTML = '<span style="color:#b45309;">当前无网络连接，请检查网络后再试</span>';
       } finally {
         btnCheckUpd.disabled = false;
-        btnCheckUpd.textContent = '🔄 检查更新';
+        btnCheckUpd.textContent = '检查更新';
       }
     });
 
@@ -4953,25 +4937,25 @@
           fbContent.value = '';
           fbContact.value = '';
           statusBox.className = 'about-fb-status ok';
-          statusBox.textContent = '✅ 感谢反馈，已成功送达开发者后台！';
+          statusBox.textContent = '感谢反馈，已成功送达开发者后台！';
           showToast('感谢反馈，已成功送达开发者后台！');
         } else {
           const errMsg = (data && data.error) || '当前无网络连接，请检查网络后再试';
           statusBox.className = 'about-fb-status err';
-          statusBox.textContent = '⚠️ ' + errMsg;
+          statusBox.textContent = errMsg;
           showToast(errMsg);
         }
       } catch (_) {
         statusBox.className = 'about-fb-status err';
-        statusBox.textContent = '⚠️ 当前无网络连接，请检查网络后再试';
+        statusBox.textContent = '当前无网络连接，请检查网络后再试';
         showToast('当前无网络连接，请检查网络后再试');
       } finally {
         btnSend.disabled = false;
-        btnSend.textContent = '📨 发送反馈';
+        btnSend.textContent = '发送反馈';
       }
     });
 
-    openModal('关于与反馈', wrap, [{ label: '关闭', onClick: closeModal }]);
+    openModal('关于与反馈', wrap, []);
   }
 
   const btnHomeDonate = $('btnHomeDonate');

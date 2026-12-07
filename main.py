@@ -29,7 +29,7 @@ RELEASE_EXE_NAME = "MindMapWorkbench.exe"
 LATEST_DOWNLOAD_URL = f"https://github.com/{GITHUB_REPO}/releases/latest/download/{RELEASE_EXE_NAME}"
 FEEDBACK_API_URL = "https://api.bluen01.ccwu.cc/api/feedback"
 BUILTIN_MANUAL_ID = "builtin_manual_guide"
-BUILTIN_MANUAL_TITLE = "📖 快速上手与操作手册（示意模板）"
+BUILTIN_MANUAL_TITLE = "快速上手与操作手册（示意模板）"
 
 
 def get_resource_path(relative_path: str) -> str:
@@ -456,7 +456,7 @@ def create_builtin_manual_map() -> dict:
     nodes = [
         # 中心根节点
         {
-            "id": "root", "parentId": None, "text": "🧠 思维导图工作台 · 操作手册",
+            "id": "root", "parentId": None, "text": "思维导图工作台 · 操作手册",
             "x": 60, "y": 330, "customWidth": 0, "customHeight": 0, "height": 0,
             "collapsed": False, "image": "", "frameId": None,
             "color": "#1E293B", "customColor": "#1E293B", "inheritColor": False, "fadeRange": 45, "isRoot": True,
@@ -565,7 +565,7 @@ def create_builtin_manual_map() -> dict:
     frames = [
         {
             "id": demo_frame_id,
-            "title": "📦 演示分组画框（按住标题栏可整体拖动）",
+            "title": "演示分组画框（按住标题栏可整体拖动）",
             "x": 350,
             "y": 380,
             "w": 710,
@@ -1637,6 +1637,21 @@ class MindmapRequestHandler(BaseHTTPRequestHandler):
                     return
                 ok = copy_text_to_clipboard(text)
                 self._send_json({"ok": ok}, 200)
+            except Exception as e:
+                self._send_json({"ok": False, "error": str(e)}, 500)
+            return
+
+        if path == "/api/open-url":
+            LAST_HEARTBEAT = time.time()
+            HAS_CLIENT_CONNECTED = True
+            try:
+                body = self._read_json_body()
+                url = str(body.get("url") or "").strip()
+                if not (url.startswith("http://") or url.startswith("https://")):
+                    self._send_json({"ok": False, "error": "仅支持打开 http/https 链接"}, 400)
+                    return
+                ok = webbrowser.open(url)
+                self._send_json({"ok": bool(ok)}, 200)
             except Exception as e:
                 self._send_json({"ok": False, "error": str(e)}, 500)
             return
