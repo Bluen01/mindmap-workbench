@@ -23,7 +23,7 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 APP_NAME = "思维导图工作台"
-APP_VERSION = "1.0.5"
+APP_VERSION = "1.0.6"
 GITHUB_REPO = "Bluen01/mindmap-workbench"
 RELEASE_EXE_NAME = "MindMapWorkbench.exe"
 LATEST_DOWNLOAD_URL = f"https://github.com/{GITHUB_REPO}/releases/latest/download/{RELEASE_EXE_NAME}"

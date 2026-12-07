@@ -4663,7 +4663,7 @@
 
   // ==================== 16. 双栏打赏弹窗、关于与反馈、手动检查更新 ====================
   let appMetaCache = {
-    version: '1.0.5',
+    version: '1.0.6',
     githubUrl: 'https://github.com/Bluen01/mindmap-workbench',
     downloadUrl: 'https://github.com/Bluen01/mindmap-workbench/releases/latest/download/MindMapWorkbench.exe',
     donateAssets: { wechat: '/assets/wechat_pay.jpg', alipay: '/assets/alipay.jpg' }
@@ -4677,7 +4677,7 @@
         const d = await res.json();
         if (d && d.ok) {
           appMetaCache = {
-            version: d.version || '1.0.5',
+            version: d.version || '1.0.6',
             githubUrl: d.githubUrl || appMetaCache.githubUrl,
             downloadUrl: d.downloadUrl || appMetaCache.downloadUrl,
             donateAssets: d.donateAssets || appMetaCache.donateAssets
@@ -4740,7 +4740,7 @@
 
   async function openAboutFeedbackModal() {
     const meta = await fetchAppMeta();
-    const verText = 'v' + String(meta.version || '1.0.5').replace(/^v/i, '');
+    const verText = 'v' + String(meta.version || '1.0.6').replace(/^v/i, '');
     const learnMoreUrl = 'https://tools.bluen01.ccwu.cc/?from=mindmap';
 
     const wrap = document.createElement('div');
